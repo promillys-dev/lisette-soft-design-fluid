@@ -500,22 +500,6 @@ mark {
   text-transform: uppercase;
 }
 
-.langues {
-  display: flex;
-  gap: 2px;
-}
-
-.langues a {
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-
-.langues a[aria-current] {
-  background: var(--sable);
-  color: var(--brun);
-  font-weight: 700;
-}
-
 .barre__recherche {
   display: inline-flex;
   align-items: center;
@@ -2062,6 +2046,26 @@ mark {
   gap: clamp(48px, 7vw, 104px);
 }
 
+/* Sans revue de presse : le titre à gauche, le fil à droite */
+.actualites__grille--seule {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 961px) {
+  .actualites__grille--seule .actualites__fil {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(48px, 7vw, 104px);
+  }
+
+  .actualites__grille--seule .fil {
+    grid-row: span 2;
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
 .fil {
   margin-top: 28px;
 }
@@ -2234,6 +2238,24 @@ mark {
 
 .lettre__champ input::placeholder {
   color: rgb(228 217 196 / 0.6);
+}
+
+/* Champ caché qui piège les robots (components/ui/piege.tsx) */
+.piege {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.lettre__politique {
+  border-bottom: 1px solid currentcolor;
 }
 
 .lettre__retour {

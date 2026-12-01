@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { type B, Boutons, ROMAINS, Section, TACHES, Tete, Vers, Visuel } from "@/components/blocs/base";
 import { Blob } from "@/components/ui/blob";
 import { CarteCameroun, useSiteActif } from "@/components/ui/carte-cameroun";
 import { Icon } from "@/components/ui/icones";
+import { Piege } from "@/components/ui/piege";
 import type { Champ, Formulaire } from "@/lib/blocs";
 import { sites } from "@/lib/carte";
+import { envoyer, nouvelleReference } from "@/lib/envoi";
 import { cn, vars } from "@/lib/utils";
 
 const SIGNATURE = "Lisette Claudia TAME NJAMBE";
@@ -52,7 +54,7 @@ export function Citations({ bloc }: { bloc: B<"citations"> }) {
   );
 }
 
-/** Salle de presse · biographies officielles, chacune avec Copier et Télécharger. */
+/** Salle de presse · biographies officielles, chacune avec un bouton Copier. */
 export function Biographies({ bloc }: { bloc: B<"biographies"> }) {
   return (
     <Section id={bloc.id} fond={bloc.fond}>
@@ -78,10 +80,6 @@ export function Biographies({ bloc }: { bloc: B<"biographies"> }) {
               </div>
               <div className="pli__actions">
                 <Copier texte={bio.corps.join("\n\n")} />
-                <a className="lien" href="#">
-                  Télécharger
-                  <Icon name="arrow" />
-                </a>
               </div>
             </details>
           ))}
@@ -135,34 +133,31 @@ export function Bibliotheque({ bloc }: { bloc: B<"bibliotheque"> }) {
       </div>
       <div className="tribunes__grille">
         {cartes.map((carte) => (
-          <article className={cn("tribune", carte.aVenir && "tribune--avenir")} key={carte.titre}>
+          <article className={cn("tribune", !carte.page && "tribune--avenir")} key={carte.titre}>
             <div className="tribune__haut">
               <span className="etiquette">{carte.theme}</span>
-              {carte.aVenir && <span className="etiquette etiquette--trait">À paraître</span>}
+              {!carte.page && <span className="etiquette etiquette--trait">À paraître</span>}
               {carte.parution && <span className="tribune__rang">{carte.parution}</span>}
             </div>
             <h3>{carte.titre}</h3>
             <p className="tribune__signature">Par {SIGNATURE}</p>
             {carte.accroche && <p>{carte.accroche}</p>}
-            {/* Sans PDF, les deux liens restent neutres : le texte intégral n'est pas encore fourni. */}
-            {!carte.aVenir && (
+            {carte.page && (
               <div className="tribune__actions">
-                <Vers
-                  vers={carte.pdf ? { url: carte.pdf } : undefined}
-                  className="lien"
-                  aria-label={`Lire la tribune : ${carte.titre}${carte.pdf ? " (PDF, nouvel onglet)" : ""}`}
-                >
+                <Vers vers={{ page: carte.page }} className="lien" aria-label={`Lire la tribune : ${carte.titre}`}>
                   Lire
                   <Icon name="arrow" />
                 </Vers>
-                <Vers
-                  vers={carte.pdf ? { url: carte.pdf, telecharger: true } : undefined}
-                  className="lien"
-                  aria-label={`Télécharger la tribune en PDF : ${carte.titre}`}
-                >
-                  Télécharger
-                  <Icon name="download" />
-                </Vers>
+                {carte.pdf && (
+                  <Vers
+                    vers={{ url: carte.pdf, telecharger: true }}
+                    className="lien"
+                    aria-label={`Télécharger la tribune en PDF : ${carte.titre}`}
+                  >
+                    Télécharger
+                    <Icon name="download" />
+                  </Vers>
+                )}
               </div>
             )}
             <span className="tribune__guillemet" aria-hidden="true">
@@ -234,7 +229,7 @@ export function Sites({ bloc }: { bloc: B<"sites"> }) {
             {fiche.corps.map((para) => (
               <p key={para}>{para}</p>
             ))}
-            <Visuel photo={fiche.photo ?? { legende: fiche.photos }} legende sizes="(max-width: 960px) 90vw, 680px" />
+            {fiche.photo && <Visuel photo={fiche.photo} legende sizes="(max-width: 960px) 90vw, 680px" />}
           </article>
         </div>
       </div>
@@ -280,11 +275,15 @@ function ChampVue({ champ, id }: { champ: Champ; id: string }) {
 /**
  * Un ou plusieurs formulaires. Avec des « portes d'entrée », chaque carte ouvre le formulaire
  * adapté ; l'ancre de l'adresse (#etats, #medias…) sélectionne la porte à l'arrivée.
- * Maquette : aucun envoi réel, le message de confirmation s'affiche à la place du formulaire.
+ * Le message part au serveur (src/app/api/demande) ; la confirmation ne remplace le formulaire
+ * qu'une fois le message enregistré. En cas d'échec, la saisie reste en place.
  */
-export function Formulaires({ bloc }: { bloc: B<"formulaires"> }) {
+export function Formulaires({ bloc, page }: { bloc: B<"formulaires">; page: string }) {
   const [choisi, setChoisi] = useState(bloc.formulaires[0].id);
   const [envoye, setEnvoye] = useState(false);
+  const [enCours, setEnCours] = useState(false);
+  const [erreur, setErreur] = useState("");
+  const reference = useRef("");
   const formulaire: Formulaire = bloc.formulaires.find((f) => f.id === choisi) ?? bloc.formulaires[0];
   const portes = bloc.formulaires.filter((f) => f.porte);
 
@@ -294,6 +293,7 @@ export function Formulaires({ bloc }: { bloc: B<"formulaires"> }) {
       if (bloc.formulaires.some((f) => f.id === ancre)) {
         setChoisi(ancre);
         setEnvoye(false);
+        setErreur("");
       }
     };
     const frame = requestAnimationFrame(lire);
@@ -304,8 +304,29 @@ export function Formulaires({ bloc }: { bloc: B<"formulaires"> }) {
     };
   }, [bloc.formulaires]);
 
-  const envoyer = (e: FormEvent<HTMLFormElement>) => {
+  const transmettre = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (enCours) return;
+    const saisie = new FormData(e.currentTarget);
+    const valeurs = Object.fromEntries(
+      formulaire.champs.map((_, i) => [String(i), String(saisie.get(`${formulaire.id}-${i}`) ?? "")]),
+    );
+    reference.current ||= nouvelleReference();
+    setEnCours(true);
+    setErreur("");
+    const echec = await envoyer({
+      formulaire: formulaire.id,
+      page,
+      valeurs,
+      piege: String(saisie.get("site_web") ?? ""),
+      reference: reference.current,
+    });
+    setEnCours(false);
+    if (echec) {
+      setErreur(echec);
+      return;
+    }
+    reference.current = "";
     setEnvoye(true);
   };
 
@@ -324,6 +345,7 @@ export function Formulaires({ bloc }: { bloc: B<"formulaires"> }) {
               onClick={() => {
                 setChoisi(f.id);
                 setEnvoye(false);
+                setErreur("");
               }}
             >
               {f.porte?.icone && (
@@ -351,7 +373,15 @@ export function Formulaires({ bloc }: { bloc: B<"formulaires"> }) {
           {bloc.confirmation.boutons && <Boutons boutons={bloc.confirmation.boutons} anime={false} />}
         </div>
       ) : (
-        <form className="formulaire reveal" key={formulaire.id} onSubmit={envoyer}>
+        // Une saisie modifiée est un autre message : il lui faudra une autre référence.
+        <form
+          className="formulaire reveal"
+          key={formulaire.id}
+          onSubmit={transmettre}
+          onChange={() => {
+            reference.current = "";
+          }}
+        >
           <div className="formulaire__tete">
             <h3>{formulaire.titre}</h3>
             {formulaire.intro && <p>{formulaire.intro}</p>}
@@ -360,13 +390,17 @@ export function Formulaires({ bloc }: { bloc: B<"formulaires"> }) {
             {formulaire.champs.map((champ, i) => (
               <ChampVue champ={champ} id={`${formulaire.id}-${i}`} key={champ.label} />
             ))}
+            <Piege />
             <div className="formulaire__pied">
-              <button className="btn" type="submit">
-                {formulaire.bouton}
+              <button className="btn" type="submit" disabled={enCours}>
+                {enCours ? "Envoi en cours…" : formulaire.bouton}
                 <Icon name="arrow" />
               </button>
               {formulaire.note && <p className="formulaire__note">{formulaire.note}</p>}
             </div>
+            <p className="formulaire__erreur" role="alert">
+              {erreur}
+            </p>
           </div>
         </form>
       )}

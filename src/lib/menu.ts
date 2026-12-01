@@ -8,10 +8,15 @@
  *             y conduit à la place ; sans bloc, le lien reste neutre (« # »).
  * - `rubriques` : les blocs de la page mis en avant dans le sous-menu, avec l'ancre du bloc.
  */
-export type Rubrique = { label: string; ancre: string };
+export type Rubrique = {
+  label: string;
+  ancre: string;
+  /** Le bloc visé n'est pas encore publié (`enAttente` dans src/content) : la rubrique non plus. */
+  enAttente?: boolean;
+};
 export type MenuItem = { court: string; titre: string; slug: string; bloc?: string; rubriques: Rubrique[] };
 
-export const menu: MenuItem[] = [
+const complet: MenuItem[] = [
   {
     court: "Parcours",
     titre: "Mon parcours",
@@ -75,7 +80,7 @@ export const menu: MenuItem[] = [
       { label: "Accompagner la personne tout entière", ancre: "accompagner" },
       { label: "Un quotidien pensé pour les équipes", ancre: "quotidien" },
       { label: "Au-delà de l’usine", ancre: "au-dela" },
-      { label: "Paroles de collaborateurs", ancre: "paroles" },
+      { label: "Paroles de collaborateurs", ancre: "paroles", enAttente: true },
     ],
   },
   {
@@ -112,14 +117,19 @@ export const menu: MenuItem[] = [
     rubriques: [
       { label: "Biographies officielles", ancre: "biographies" },
       { label: "Photothèque et logos", ancre: "phototheque" },
-      { label: "Dossier de presse et fiches repères", ancre: "dossier" },
-      { label: "Communiqués et actualités", ancre: "communiques" },
-      { label: "Revue de presse", ancre: "revue" },
+      { label: "Dossier de presse et fiches repères", ancre: "dossier", enAttente: true },
+      { label: "Communiqués et actualités", ancre: "communiques", enAttente: true },
+      { label: "Revue de presse", ancre: "revue", enAttente: true },
       { label: "Banque de citations", ancre: "citations" },
       { label: "Contact presse", ancre: "contact-presse" },
     ],
   },
 ];
+
+export const menu: MenuItem[] = complet.map((item) => ({
+  ...item,
+  rubriques: item.rubriques.filter((rubrique) => !rubrique.enAttente),
+}));
 
 /** Dixième menu : affiché en bouton à droite de la barre. */
 export const contact: MenuItem = {
@@ -137,10 +147,6 @@ export const contact: MenuItem = {
 
 /** Barre utilitaire, présente sur tout le site. */
 export const utilitaires = {
-  langues: [
-    { code: "fr", label: "FR" },
-    { code: "en", label: "EN" },
-  ],
   institutions: { label: "Sollicitations institutionnelles", vers: { page: "contact", ancre: "etats" } },
   medias: { label: "Espace médias", vers: { page: "salle-de-presse" } },
 };

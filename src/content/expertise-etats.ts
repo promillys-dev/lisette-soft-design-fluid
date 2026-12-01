@@ -1,12 +1,13 @@
 import type { Page } from "@/lib/blocs";
-import { confirmation } from "./commun";
+import { confirmation, protection } from "./commun";
 
 /** Menu 5 · Expertise au service des États — DocumentationLisette/LCTN_Site_Menu_05_Expertise_Etats.pdf */
 export const page: Page = {
   slug: "expertise-etats",
-  titre: "Expertise au service des États | Lisette Claudia TAME NJAMBE, industrialisation clés en main",
+  titre: "Expertise pour les États | Lisette Claudia TAME NJAMBE",
   description:
-    "Lisette Claudia TAME NJAMBE met son expérience d’industrielle au service des États et des institutions : plans stratégiques d’industrialisation, usines clés en main, mécanismes de production et stratégie d’écosystème.",
+    "Plans stratégiques d’industrialisation, usines clés en main, mécanismes de production : une expertise d’industrielle pour les États.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -208,7 +209,7 @@ export const page: Page = {
       ],
       boutons: [
         { label: "Voir mes réalisations industrielles", vers: { page: "realisations-industrielles" } },
-        { label: "Demander une visite de site", vers: { ancre: "sollicitation" } },
+        { label: "Demander une visite de site", vers: { page: "expertise-etats", ancre: "sollicitation" } },
       ],
       photo: { fichier: "visite", legende: "Sur le terrain, lors d’une visite de site" },
     },
@@ -250,6 +251,7 @@ export const page: Page = {
         },
       ],
       confirmation,
+      protection,
     },
   ],
 };

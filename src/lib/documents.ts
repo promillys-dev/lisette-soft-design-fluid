@@ -7,3 +7,12 @@ export const documents = {
   tribuneRegions: "/documents/tribune-le-developpement-du-cameroun-par-les-regions.pdf",
   tribuneIndustriels: "/documents/tribune-l-afrique-ne-se-developpera-pas-sans-ses-industriels.pdf",
 } as const;
+
+/**
+ * Page de lecture de chaque tribune en PDF : c'est elle que Google doit retenir des deux versions du
+ * même texte (next.config.ts le lui indique sur le PDF).
+ */
+export const pagesTribunes = {
+  tribuneRegions: "tribunes/le-developpement-du-cameroun-par-les-regions",
+  tribuneIndustriels: "tribunes/l-afrique-ne-se-developpera-pas-sans-ses-industriels",
+} as const satisfies Record<keyof typeof documents, string>;

@@ -3,9 +3,10 @@ import type { Page } from "@/lib/blocs";
 /** Menu 2 · Mon parcours — DocumentationLisette/LCTN_Site_Menu_02_Mon_parcours.pdf */
 export const page: Page = {
   slug: "mon-parcours",
-  titre: "Mon parcours | Lisette Claudia TAME NJAMBE, de 66 m² à plusieurs sites industriels",
+  titre: "Mon parcours | Lisette Claudia TAME NJAMBE",
   description:
-    "Fille d’industriel, formée en France et au Cameroun, Lisette Claudia TAME NJAMBE raconte son chemin : l’enfance parmi les machines, les années d’apprentissage dans la chocolaterie, le retour au pays et la construction d’Africa Processing Company SA.",
+    "Lisette Claudia TAME NJAMBE raconte son chemin : l’enfance parmi les machines, l’apprentissage, le retour au pays, la création d’Africa Processing Company.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",

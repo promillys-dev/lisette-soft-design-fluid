@@ -1,12 +1,13 @@
 import type { Page } from "@/lib/blocs";
-import { confirmation } from "./commun";
+import { confirmation, protection } from "./commun";
 
 /** Menu 9 · Salle de presse — DocumentationLisette/LCTN_Site_Menu_09_Salle_de_presse.pdf */
 export const page: Page = {
   slug: "salle-de-presse",
-  titre: "Salle de presse | Lisette Claudia TAME NJAMBE : biographies, photos, dossier de presse, revue de presse",
+  titre: "Salle de presse | Lisette Claudia TAME NJAMBE",
   description:
-    "Espace médias de Lisette Claudia TAME NJAMBE : biographies officielles, photographies en haute définition, dossier de presse, fiches repères, communiqués, citations, revue de presse et contact pour les demandes d’interview.",
+    "Espace médias de Lisette Claudia TAME NJAMBE : biographies officielles, photographies, citations et contact pour les demandes d’interview.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -102,7 +103,6 @@ export const page: Page = {
           ],
         },
       ],
-      note: "Les versions anglaises des biographies moyenne et longue seront ajoutées lors de la traduction du site.",
     },
     {
       type: "galerie",
@@ -130,10 +130,11 @@ export const page: Page = {
         "Produits CA’OLY",
         "Logos : Africa Processing Company SA, CA’OLY, DENKY, LCTV",
       ],
-      note: "Chaque image indiquera sa légende, son lieu et sa date, son crédit photo, son format et son poids, avec un bouton Télécharger en haute définition.",
     },
     {
       type: "liste",
+      // PDF du dossier de presse à fournir.
+      enAttente: true,
       id: "dossier",
       fond: "sable",
       style: "numeros",
@@ -155,6 +156,8 @@ export const page: Page = {
     },
     {
       type: "liste",
+      // PDF des fiches repères à fournir.
+      enAttente: true,
       id: "fiches",
       style: "telechargements",
       surtitre: "Fiches repères",
@@ -177,6 +180,8 @@ export const page: Page = {
     },
     {
       type: "registre",
+      // Communiqués à fournir.
+      enAttente: true,
       id: "communiques",
       fond: "sable",
       surtitre: "Communiqués",
@@ -191,6 +196,7 @@ export const page: Page = {
     {
       type: "citations",
       id: "citations",
+      fond: "sable",
       surtitre: "Banque de citations",
       titre: "Citations officielles",
       intro: "Toutes sont issues de ses interviews, discours et tribunes.",
@@ -225,6 +231,8 @@ export const page: Page = {
     },
     {
       type: "registre",
+      // Parutions à fournir : titre, média, date et lien.
+      enAttente: true,
       id: "revue",
       fond: "sable",
       surtitre: "Revue de presse",
@@ -285,7 +293,6 @@ export const page: Page = {
         {
           id: "presse",
           titre: "Demande presse",
-          intro: "Coordonnées du contact presse (nom, adresse électronique, téléphone, WhatsApp) : à renseigner par l’équipe.",
           champs: [
             { label: "Nom et prénom", requis: true },
             { label: "Média", requis: true },
@@ -304,6 +311,7 @@ export const page: Page = {
         },
       ],
       confirmation,
+      protection,
     },
     {
       type: "encadre",

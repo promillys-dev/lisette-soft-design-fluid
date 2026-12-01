@@ -3,7 +3,11 @@ import type { Page } from "@/lib/blocs";
 /**
  * Pages légales — DocumentationLisette/LCTN_Site_Pages_legales.pdf
  * Modèles rédigés selon les usages du RGPD et du droit camerounais : à faire relire par un
- * juriste. Les passages entre crochets restent à compléter.
+ * juriste. Rien n'y est affiché entre crochets ; il reste à fournir, puis à ajouter :
+ * - mentions légales : adresse postale et téléphone de l'éditeur, nom du prestataire qui a conçu
+ *   le site (s'il souhaite être cité), ville des juridictions compétentes ;
+ * - confidentialité : service d'intelligence artificielle de l'assistant, son pays et les garanties
+ *   du transfert, durée de conservation des conversations, outil d'envoi de la lettre.
  *
  * Ce qu'ils décrivent, vérifié sur le site en ligne le 26 novembre 2026 :
  * - le site est servi par Vercel (États-Unis) ; la messagerie du domaine, l'administration
@@ -15,21 +19,23 @@ import type { Page } from "@/lib/blocs";
  *   viennent de i.ytimg.com.
  */
 const MAJ = "Dernière mise à jour : 26 novembre 2026.";
+const MAJ_30 = "Dernière mise à jour : 30 novembre 2026.";
 
 export const mentionsLegales: Page = {
   slug: "mentions-legales",
   titre: "Mentions légales | Lisette Claudia TAME NJAMBE",
   description: "Éditeur, directrice de la publication, hébergeurs et conditions de reprise des contenus du site officiel de Lisette Claudia TAME NJAMBE.",
+  modifie: "2026-11-30",
   blocs: [
     { type: "entete", surtitre: "Mentions légales", titre: "Mentions légales", intro: ["Qui publie ce site, qui l’héberge et dans quelles conditions ses contenus peuvent être repris."] },
     {
       type: "juridique",
-      maj: MAJ,
+      maj: MAJ_30,
       sections: [
         {
           titre: "Éditeur du site",
           corps: [
-            "Le site www.lisetteclaudiatame.com est édité par Lisette Claudia TAME NJAMBE, à titre personnel. Adresse : [adresse postale de contact]. Adresse électronique : contact@lisetteclaudiatame.com. Téléphone : [numéro].",
+            "Le site lisetteclaudiatame.com est édité par Lisette Claudia TAME NJAMBE, à titre personnel. Adresse électronique : contact@lisetteclaudiatame.com.",
           ],
         },
         { titre: "Directrice de la publication", corps: ["Lisette Claudia TAME NJAMBE."] },
@@ -46,10 +52,6 @@ export const mentionsLegales: Page = {
                 "o2switch, SAS au capital de 100 000 €, RCS Clermont-Ferrand 510 909 807, Chemin des Pardiaux, 63000 Clermont-Ferrand, France. Téléphone : 04 44 44 60 40. Site : www.o2switch.fr.",
             },
           ],
-        },
-        {
-          titre: "Conception et réalisation",
-          corps: ["[Nom du prestataire ayant conçu le site, s’il souhaite être mentionné]."],
         },
         {
           titre: "Propriété intellectuelle",
@@ -83,7 +85,7 @@ export const mentionsLegales: Page = {
         {
           titre: "Droit applicable",
           corps: [
-            "Le présent site est soumis au droit camerounais. Tout litige relatif à son utilisation relève des juridictions compétentes de [ville].",
+            "Le présent site est soumis au droit camerounais. Tout litige relatif à son utilisation relève des juridictions camerounaises compétentes.",
           ],
         },
         { titre: "Contact", corps: ["Pour toute question relative au site : contact@lisetteclaudiatame.com."] },
@@ -95,7 +97,8 @@ export const mentionsLegales: Page = {
 export const confidentialite: Page = {
   slug: "politique-de-confidentialite",
   titre: "Politique de confidentialité | Lisette Claudia TAME NJAMBE",
-  description: "Quelles données personnelles sont recueillies sur le site de Lisette Claudia TAME NJAMBE, dans quel but, pendant combien de temps, et comment exercer vos droits.",
+  description: "Quelles données personnelles recueille le site de Lisette Claudia TAME NJAMBE, dans quel but, pour combien de temps, et comment exercer vos droits.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -108,7 +111,7 @@ export const confidentialite: Page = {
     },
     {
       type: "juridique",
-      maj: MAJ,
+      maj: MAJ_30,
       sections: [
         {
           titre: "1. Qui est responsable de vos données",
@@ -147,7 +150,7 @@ export const confidentialite: Page = {
             {
               point: "Assistant conversationnel.",
               texte:
-                "Les questions que vous posez à l’assistant du site et, seulement si vous choisissez de les indiquer, votre nom, votre téléphone et votre adresse électronique. Finalité : répondre à vos questions et, à votre demande, vous recontacter. Fondement : démarches engagées à votre demande. Les réponses de l’assistant sont produites automatiquement par [service d’intelligence artificielle].",
+                "Les questions que vous posez à l’assistant du site et, seulement si vous choisissez de les indiquer, votre nom, votre téléphone et votre adresse électronique. Finalité : répondre à vos questions et, à votre demande, vous recontacter. Fondement : démarches engagées à votre demande. Les réponses de l’assistant sont produites automatiquement par un service d’intelligence artificielle.",
             },
             {
               point: "Données techniques de connexion.",
@@ -163,7 +166,6 @@ export const confidentialite: Page = {
           corps: [
             { point: "Demandes reçues par formulaire :", texte: "3 ans à compter du dernier échange, puis suppression." },
             { point: "Lettre d’information et communiqués :", texte: "jusqu’à votre désinscription." },
-            { point: "Conversations avec l’assistant et coordonnées laissées :", texte: "[durée de conservation]." },
             {
               point: "Données techniques de connexion :",
               texte: "durée limitée, fixée par l’hébergeur pour assurer la sécurité du site.",
@@ -174,7 +176,7 @@ export const confidentialite: Page = {
           titre: "4. Qui a accès à vos données",
           corps: [
             "Vos données sont destinées au cabinet de Lisette Claudia TAME NJAMBE et aux seules personnes chargées de traiter votre demande. Elles ne sont jamais vendues, louées ni cédées à des tiers à des fins commerciales.",
-            "Elles peuvent être traitées, pour notre compte et selon nos instructions, par des prestataires techniques : Vercel, hébergeur du site ; o2switch, qui héberge la messagerie, l’espace d’administration et l’assistant conversationnel ; [service d’intelligence artificielle], qui produit les réponses de l’assistant ; [outil d’envoi de la lettre d’information].",
+            "Elles peuvent être traitées, pour notre compte et selon nos instructions, par des prestataires techniques : Vercel, hébergeur du site ; o2switch, qui héberge la messagerie, l’espace d’administration et l’assistant conversationnel ; un service d’intelligence artificielle, qui produit les réponses de l’assistant.",
             "Les vidéos de LCTV sont hébergées par YouTube (Google). Leurs vignettes sont chargées depuis les serveurs de YouTube, et son lecteur ne l’est que lorsque vous lancez une vidéo. YouTube traite alors les données de connexion pour son propre compte, selon sa politique de confidentialité.",
           ],
         },
@@ -182,7 +184,7 @@ export const confidentialite: Page = {
           titre: "5. Transferts hors de votre pays",
           corps: [
             "Le site est hébergé aux États-Unis par Vercel Inc. Vercel adhère au cadre de protection des données UE – États-Unis (Data Privacy Framework) et encadre ses transferts par les clauses contractuelles types de la Commission européenne.",
-            "La messagerie, l’espace d’administration et l’assistant conversationnel sont hébergés en France, par o2switch. [Pays d’établissement du service d’intelligence artificielle et garanties encadrant le transfert.]",
+            "La messagerie, l’espace d’administration et l’assistant conversationnel sont hébergés en France, par o2switch.",
           ],
         },
         {
@@ -223,7 +225,8 @@ export const confidentialite: Page = {
 export const cookies: Page = {
   slug: "gestion-des-cookies",
   titre: "Gestion des cookies | Lisette Claudia TAME NJAMBE",
-  description: "Les cookies sur le site de Lisette Claudia TAME NJAMBE : aucun cookie déposé par le site, ceux de YouTube à la lecture d’une vidéo, et la manière de les refuser.",
+  description: "Les cookies sur le site de Lisette Claudia TAME NJAMBE : aucun cookie déposé par le site, ceux de YouTube à la lecture d’une vidéo, et leur refus.",
+  modifie: "2026-11-26",
   blocs: [
     {
       type: "entete",
@@ -296,6 +299,7 @@ export const conditions: Page = {
   slug: "conditions-d-utilisation",
   titre: "Conditions d’utilisation | Lisette Claudia TAME NJAMBE",
   description: "Les conditions de consultation du site de Lisette Claudia TAME NJAMBE et de reprise de ses contenus.",
+  modifie: "2026-11-26",
   blocs: [
     {
       type: "entete",

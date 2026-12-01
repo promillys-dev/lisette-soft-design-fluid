@@ -6,50 +6,42 @@ import { TuileVideo, Vignette } from "@/components/ui/tuile-video";
 import { reperes } from "@/lib/lctv";
 import { cn, vars } from "@/lib/utils";
 
-/** LCTV · vidéo à la une : lecteur en grand format, titre, repères et résumé. */
+/** LCTV · vidéo à la une : lecteur en grand format, titre, repères et résumé. La vignette lance la lecture. */
 export function VideoUne({ bloc }: { bloc: B<"video-une"> }) {
+  if (!bloc.video) return null;
   return (
     <Section id={bloc.id} fond={bloc.fond}>
       <div className="video-une">
-        {bloc.video ? (
-          <TuileVideo video={bloc.video} vignette={false} className="une reveal" data-reveal="zoom">
-            <span className="une__image">
-              <Vignette video={bloc.video} />
-            </span>
-            <Lecture forme="fluide" />
-            <span className="une__direct">{bloc.etiquette}</span>
-          </TuileVideo>
-        ) : (
-          <a className="une reveal" data-reveal="zoom" href="#" aria-label={`Regarder : ${bloc.titre}`}>
-            <span className="une__image">
-              <Illustration image={bloc.image} sizes="(max-width: 960px) 92vw, 760px" />
-            </span>
-            <Lecture forme="fluide" />
-            <span className="une__direct">{bloc.etiquette}</span>
-          </a>
-        )}
+        <TuileVideo video={bloc.video} vignette={false} className="une reveal" data-reveal="zoom">
+          <span className="une__image">
+            <Vignette video={bloc.video} />
+          </span>
+          <Lecture forme="fluide" />
+          <span className="une__direct">{bloc.etiquette}</span>
+        </TuileVideo>
         <div className="reveal">
           <p className="surtitre">{bloc.surtitre ?? bloc.etiquette}</p>
           <h2 className="h2">
             <Titre>{bloc.titre}</Titre>
           </h2>
           <p className="video-une__meta">{bloc.meta}</p>
-          <p className={cn("chapo", bloc.video && "une__resume")}>{bloc.resume}</p>
-          {/* Avec une vidéo réelle, la vignette lance la lecture : les boutons d'attente n'ont plus lieu d'être. */}
-          {bloc.boutons && !bloc.video && <Boutons boutons={bloc.boutons} sombre={bloc.fond === "brun"} anime={false} />}
+          <p className="chapo une__resume">{bloc.resume}</p>
         </div>
       </div>
     </Section>
   );
 }
 
-/** LCTV · programmes : une rangée de vignettes par programme, habillées en attendant les vidéos. */
+/**
+ * LCTV · programmes : une rangée de vidéos par programme. Un programme qui n'en a pas encore est
+ * annoncé « à venir », avec ses thèmes, sans vignette à cliquer.
+ */
 export function Programmes({ bloc }: { bloc: B<"programmes"> }) {
   return (
     <Section id={bloc.id} fond={bloc.fond}>
       <Tete surtitre={bloc.surtitre} titre={bloc.titre} intro={bloc.intro} />
       {bloc.items.map((programme, i) => {
-        const vignettes = programme.themes ?? ["", "", "", ""];
+        const videos = programme.videos ?? [];
         return (
           <div className="programme reveal" key={programme.titre}>
             <div className="programme__tete">
@@ -58,15 +50,12 @@ export function Programmes({ bloc }: { bloc: B<"programmes"> }) {
                 <h3>{programme.titre}</h3>
                 <p>{programme.texte}</p>
               </div>
-              <a className="lien" href="#">
-                Tout voir
-                <Icon name="arrow" />
-              </a>
+              {videos.length === 0 && <span className="etiquette etiquette--trait">À venir</span>}
             </div>
-            {programme.videos?.length ? (
+            {videos.length > 0 && (
               <div className="programme__rang" style={vars({ "--n": 4 })}>
                 {/* Le titre passe sous la vignette : celles des chaînes portent souvent déjà du texte. */}
-                {programme.videos.map((video) => (
+                {videos.map((video) => (
                   <div className="video-carte" key={video.id}>
                     <TuileVideo video={video} className="mini mini--photo">
                       <Lecture forme="fluide" />
@@ -76,22 +65,13 @@ export function Programmes({ bloc }: { bloc: B<"programmes"> }) {
                   </div>
                 ))}
               </div>
-            ) : (
-            <div className="programme__rang" style={vars({ "--n": vignettes.length > 4 ? 3 : 4 })}>
-              {vignettes.map((theme, j) => (
-                <a
-                  className={cn("mini", programme.images?.[j] && "mini--photo")}
-                  href="#"
-                  key={j}
-                  aria-label={theme || `${programme.titre}, vidéo ${j + 1}`}
-                >
-                  <Illustration image={programme.images?.[j]} sizes="(max-width: 960px) 46vw, 300px" />
-                  {!programme.images?.[j] && <Blob nom="nappe" etat={((i + j) % 3) as 0 | 1 | 2} className="mini__nappe" />}
-                  <Lecture forme="fluide" />
-                  {theme && <span className="mini__legende">{theme}</span>}
-                </a>
-              ))}
-            </div>
+            )}
+            {videos.length === 0 && programme.themes && (
+              <ul className="programme__themes">
+                {programme.themes.map((theme) => (
+                  <li key={theme}>{theme}</li>
+                ))}
+              </ul>
             )}
           </div>
         );
@@ -100,25 +80,19 @@ export function Programmes({ bloc }: { bloc: B<"programmes"> }) {
   );
 }
 
-/** LCTV · les grands moments : mosaïque de vidéos datées. */
+/** LCTV · les grands moments : mosaïque de dates. */
 export function Mosaique({ bloc }: { bloc: B<"mosaique"> }) {
   return (
     <Section id={bloc.id} fond={bloc.fond}>
       <Tete surtitre={bloc.surtitre} titre={bloc.titre} intro={bloc.intro} />
       <div className="mosaique">
         {bloc.items.map((item, i) => (
-          <a
-            className={cn("moment reveal", item.image && "moment--photo")}
-            href="#"
-            key={item.date}
-            style={vars({ "--i": i % 3 })}
-          >
+          <div className={cn("moment reveal", item.image && "moment--photo")} key={item.date} style={vars({ "--i": i % 3 })}>
             <Illustration image={item.image} sizes="(max-width: 960px) 46vw, 620px" />
             {!item.image && <Blob nom="fond" etat={(i % 3) as 0 | 1 | 2} className="moment__nappe" />}
-            <Lecture forme="fluide" />
             <span className="moment__date">{item.date}</span>
             <strong>{item.texte}</strong>
-          </a>
+          </div>
         ))}
       </div>
     </Section>

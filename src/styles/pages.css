@@ -357,6 +357,10 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
   text-align: center;
 }
 
+.transition {
+  font-style: italic;
+}
+
 .accent {
   font-family: var(--serif);
   font-size: clamp(22px, 2.1vw, 28px);
@@ -1277,6 +1281,23 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
   margin-top: 12px;
 }
 
+.article .prose--lettrine > p:first-child::first-letter {
+  font-family: var(--serif);
+}
+
+/* Tribune : la signature, au bas du texte */
+.lecture-signature {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--or);
+}
+
+.lecture-signature p:not(.signature__nom) {
+  margin-top: 4px;
+  color: var(--taupe);
+  font-size: 13.5px;
+}
+
 /* ---------- Filtres, galerie, registre ---------------------------------------------------------------- */
 .puces {
   display: flex;
@@ -1317,7 +1338,7 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
 
 .galerie {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
   gap: clamp(16px, 2vw, 28px);
   margin-top: 28px;
 }
@@ -1732,6 +1753,17 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
   font-style: italic;
 }
 
+.formulaire__erreur {
+  grid-column: 1 / -1;
+  color: #9c2f1f;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.formulaire__erreur:empty {
+  display: none;
+}
+
 .confirmation {
   border-color: var(--or);
   text-align: center;
@@ -1832,7 +1864,22 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
   margin-top: 20px;
 }
 
-/* Vignette vidéo : photo de la photothèque, ou habillage brun en attendant */
+/* Programme sans vidéo : ses thèmes, en texte */
+.programme__themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.programme__themes li {
+  padding: 7px 16px;
+  border: 1px solid var(--lin);
+  border-radius: 999px;
+  font-size: 13.5px;
+}
+
+/* Vignette vidéo, et moment daté */
 .mini,
 .moment {
   position: relative;
@@ -1856,8 +1903,7 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
   border-radius: 18px 28px 20px 30px / 28px 18px 30px 20px;
 }
 
-.mini:hover,
-.moment:hover {
+.mini:hover {
   translate: 0 -4px;
 }
 
@@ -1888,8 +1934,7 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
   fill: var(--brun-2);
 }
 
-.mini .lecture,
-.moment .lecture {
+.mini .lecture {
   width: 46px;
   height: 42px;
   font-size: 15px;
@@ -1933,12 +1978,6 @@ section.bloc:nth-of-type(3n) .bloc__nappe {
 
 .moment:nth-child(4) {
   grid-column: span 2;
-}
-
-.moment .lecture {
-  position: absolute;
-  top: 20px;
-  right: 20px;
 }
 
 .moment__date {

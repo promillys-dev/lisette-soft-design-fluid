@@ -46,17 +46,20 @@ export function metadonnees({
   titre,
   description,
   chemin,
+  type = "website",
 }: {
   titre: string;
   description: string;
   chemin: string;
+  /** « article » pour une tribune. */
+  type?: "website" | "article";
 }): Metadata {
   return {
     title: titre,
     description,
     alternates: { canonical: chemin },
     openGraph: {
-      type: "website",
+      type,
       locale: "fr_FR",
       siteName: NOM,
       title: titre,

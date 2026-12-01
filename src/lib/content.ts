@@ -4,15 +4,18 @@
  * restent dans les sections ; ici, les données répétées en listes.
  */
 import type { IconName } from "@/components/ui/icones";
-import { documents } from "@/lib/documents";
+import { pagesTribunes } from "@/lib/documents";
 import type { PhotoId } from "@/lib/photos";
 
 export const seo = {
   // Moins de 60 signes : le titre tient en entier dans les résultats de Google.
   title: "Lisette Claudia TAME NJAMBE | Industrielle camerounaise",
   description:
-    "Site officiel de Lisette Claudia TAME NJAMBE, fondatrice d’Africa Processing Company SA. Son parcours, sa vision de l’industrialisation, ses réalisations, ses tribunes, sa chaîne LCTV et un espace dédié aux médias.",
+    "Site officiel de Lisette Claudia TAME NJAMBE, industrielle camerounaise : parcours, vision, usines, tribunes, chaîne LCTV et espace médias.",
 };
+
+/** Date de la dernière modification du contenu de l'accueil (AAAA-MM-JJ), pour le plan du site. */
+export const MODIFIE = "2026-11-30";
 
 /* Bloc 1 · Portrait du bandeau : les photos du diaporama (photothèque du site, lib/photos.ts). */
 export const portraits: { image: PhotoId; alt: string; cadrage?: string }[] = [
@@ -95,7 +98,7 @@ export const portes: {
     icone: "press",
     titre: "Médias",
     texte:
-      "Biographies officielles, photographies en haute définition, dossier de presse, citations, tribunes, vidéos et revue de presse. Tout ce dont une rédaction a besoin est réuni au même endroit, libre d’accès et tenu à jour.",
+      "Biographies officielles, photographies, citations, tribunes et vidéos. Tout ce dont une rédaction a besoin est réuni au même endroit, libre d’accès et tenu à jour.",
     bouton: "Entrer dans la Salle de presse",
     page: "salle-de-presse",
   },
@@ -154,23 +157,23 @@ export const vignettes: { rubrique: string; titre: string; detail: string; image
 ];
 
 /*
- * Bloc 9 · Tribunes (les trois premières cartes du menu Tribunes). `pdf` : la tribune mise en
- * page, que la carte ouvre directement ; sans lui, elle renvoie à la bibliothèque des tribunes.
+ * Bloc 9 · Tribunes (les trois premières cartes du menu Tribunes). `page` : sa page de lecture ;
+ * sans elle, la tribune est annoncée « à paraître ».
  */
-export const tribunes: { theme: string; titre: string; accroche: string; pdf?: string }[] = [
+export const tribunes: { theme: string; titre: string; accroche: string; page?: string }[] = [
   {
     theme: "Territoires",
     titre: "Le développement du Cameroun par les régions",
     accroche:
       "Aucune grande économie ne s’est construite depuis sa seule capitale. Voici pourquoi le Cameroun doit faire de ses dix régions le moteur de son industrialisation.",
-    pdf: documents.tribuneRegions,
+    page: pagesTribunes.tribuneRegions,
   },
   {
     theme: "Industrialisation de l’Afrique",
     titre: "L’Afrique ne se développera pas sans ses industriels",
     accroche:
       "Ni l’aide internationale ni les politiques fiscales ne construisent d’usines à notre place. Plaidoyer pour une industrialisation portée de l’intérieur.",
-    pdf: documents.tribuneIndustriels,
+    page: pagesTribunes.tribuneIndustriels,
   },
   {
     theme: "Industrialisation",
@@ -209,9 +212,8 @@ export const actualites: { jour: string; periode: string; etiquette: string; or?
   },
 ];
 
-/* Bloc 10 · Revue de presse : gabarit, en attendant les liens réels vers les articles parus. */
-export const revueDePresse: { titre: string; source: string; type: string }[] = [
-  { titre: "Titre de l’article ou de l’émission", source: "Nom du média · Date de parution", type: "Presse écrite" },
-  { titre: "Titre de l’article ou de l’émission", source: "Nom du média · Date de diffusion", type: "Télévision" },
-  { titre: "Titre de l’article ou de l’émission", source: "Nom du média · Date de parution", type: "Web" },
-];
+/*
+ * Bloc 10 · Revue de presse : articles et émissions parus, avec leur lien. Vide, la colonne « Ils
+ * en parlent » n'apparaît pas. Exemple : { titre: "…", source: "Nom du média · Date", type: "Télévision", url: "https://…" }.
+ */
+export const revueDePresse: { titre: string; source: string; type: string; url: string }[] = [];

@@ -3,9 +3,10 @@ import type { Page } from "@/lib/blocs";
 /** Menu 6 · Engagement humain — DocumentationLisette/LCTN_Site_Menu_06_Engagement_humain.pdf */
 export const page: Page = {
   slug: "engagement-humain",
-  titre: "Engagement humain | Lisette Claudia TAME NJAMBE : l’industrie à visage humain",
+  titre: "Engagement humain | Lisette Claudia TAME NJAMBE",
   description:
-    "Chez Lisette Claudia TAME NJAMBE, l’accompagnement social fait partie du modèle industriel : formation aux métiers, soutien aux projets professionnels et personnels des collaborateurs, attention aux familles, aux planteurs et aux territoires.",
+    "Formation aux métiers, projets de vie des collaborateurs, familles, planteurs, territoires : l’industrie à visage humain de Lisette Claudia TAME NJAMBE.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -136,6 +137,8 @@ export const page: Page = {
     },
     {
       type: "liste",
+      // Témoignages à recueillir : les quatre lignes décrivent ceux qui sont attendus.
+      enAttente: true,
       id: "paroles",
       fond: "sable",
       surtitre: "Paroles de collaborateurs",
@@ -152,6 +155,7 @@ export const page: Page = {
     {
       type: "encadre",
       id: "ce-que-je-crois",
+      fond: "sable",
       surtitre: "Ce que je crois",
       titre: "La performance commence par la considération",
       corps: [

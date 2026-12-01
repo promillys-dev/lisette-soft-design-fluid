@@ -1,4 +1,4 @@
-import type { Page } from "@/lib/blocs";
+import type { Bloc, Page } from "@/lib/blocs";
 import { typographier } from "@/lib/typo";
 
 /**
@@ -7,8 +7,8 @@ import { typographier } from "@/lib/typo";
  * (ex. http://localhost/simplyprint/wp-json/lisette/v1). Quand l'API est réservée aux sites
  * connectés (Lisette → Réglages dans WordPress), la clé du site va dans LISETTE_API_KEY.
  *
- * Sans variable, sans réponse ou sans vidéo publiée, le site garde l'habillage d'attente de la
- * chaîne : il ne casse jamais parce que WordPress est injoignable.
+ * Sans variable, sans réponse ou sans vidéo publiée, le site se passe des vidéos (programmes
+ * annoncés « à venir ») : il ne casse jamais parce que WordPress est injoignable.
  */
 export type Video = {
   id: number;
@@ -65,27 +65,37 @@ export function reperes(video: Video): string {
   return [video.auteur, date, video.duree].filter(Boolean).join(" · ");
 }
 
-/** Place les vidéos publiées dans les blocs de la page LCTV (à la une, programmes). */
+/**
+ * Place les vidéos publiées dans les blocs de la page LCTV (à la une, programmes). Sans vidéo à la
+ * une, le bloc disparaît, avec les boutons qui y mènent.
+ */
 export function avecVideos(page: Page, lctv: Lctv | null): Page {
-  if (!lctv) return page;
+  const une = lctv?.une ?? null;
+  const ancre = page.blocs.find((bloc) => bloc.type === "video-une")?.id;
   return {
     ...page,
-    blocs: page.blocs.map((bloc) => {
-      if (bloc.type === "video-une" && lctv.une) {
-        const une = lctv.une;
-        return { ...bloc, video: une, titre: une.titre, meta: reperes(une), resume: une.description || bloc.resume };
+    blocs: page.blocs.flatMap((bloc): Bloc[] => {
+      if (bloc.type === "video-une") {
+        return une
+          ? [{ ...bloc, video: une, titre: une.titre, meta: reperes(une), resume: une.description || bloc.resume }]
+          : [];
+      }
+      if (bloc.type === "entete" && !une) {
+        return [{ ...bloc, boutons: bloc.boutons?.filter((bouton) => bouton.vers?.ancre !== ancre) }];
       }
       if (bloc.type === "programmes") {
-        return {
-          ...bloc,
-          items: bloc.items.map((item, i) => ({
-            ...item,
-            // Même intitulé des deux côtés ; à défaut, même rang (les deux listes suivent le document client).
-            videos: (lctv.programmes.find((p) => p.titre === item.titre) ?? lctv.programmes[i])?.videos,
-          })),
-        };
+        return [
+          {
+            ...bloc,
+            items: bloc.items.map((item, i) => ({
+              ...item,
+              // Même intitulé des deux côtés ; à défaut, même rang (les deux listes suivent le document client).
+              videos: (lctv?.programmes.find((p) => p.titre === item.titre) ?? lctv?.programmes[i])?.videos,
+            })),
+          },
+        ];
       }
-      return bloc;
+      return [bloc];
     }),
   };
 }

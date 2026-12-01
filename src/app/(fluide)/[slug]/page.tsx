@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Blocs } from "@/components/blocs";
+import { DonneesStructurees } from "@/components/donnees-structurees";
 import { pages } from "@/content";
+import { filAriane, profil } from "@/lib/donnees";
 import { avecVideos, chargerLctv } from "@/lib/lctv";
 import { metadonnees } from "@/lib/site";
 
@@ -22,11 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const page = pages[(await params).slug];
   if (!page) notFound();
-  // LCTV : les vidéos publiées dans WordPress prennent la place des vignettes d'attente.
+  // LCTV : les vidéos publiées dans WordPress prennent place dans la page.
   const contenu = page.slug === "lctv" ? avecVideos(page, await chargerLctv()) : page;
   return (
-    <main id="contenu">
-      <Blocs page={contenu} />
-    </main>
+    <>
+      <DonneesStructurees fiches={[filAriane(page), ...(page.slug === "mon-parcours" ? [profil(page)] : [])]} />
+      <main id="contenu">
+        <Blocs page={contenu} />
+      </main>
+    </>
   );
 }

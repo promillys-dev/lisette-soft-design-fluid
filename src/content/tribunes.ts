@@ -1,17 +1,21 @@
 import type { Page } from "@/lib/blocs";
 import { documents } from "@/lib/documents";
+import { reprendre } from "./commun";
+import { tribuneIndustriels } from "./tribune-industriels";
+import { tribuneRegions } from "./tribune-regions";
 
 /**
  * Menu 7 · Tribunes — DocumentationLisette/LCTN_Site_Menu_07_Tribunes.pdf
- * Le bloc 5 du document (gabarit de la page de lecture d'une tribune) décrit une autre page,
- * à créer lorsque les textes intégraux seront fournis. En attendant, les tribunes reçues en PDF
- * (lib/documents.ts) se lisent et se téléchargent depuis leur carte.
+ * Le bloc 5 du document (page de lecture d'une tribune) est une page à part : une par tribune
+ * publiée (tribune-regions.ts, tribune-industriels.ts), d'après le PDF reçu (lib/documents.ts).
+ * Les autres cartes n'ont pas de `page` : elles sont annoncées « à paraître ».
  */
 export const page: Page = {
   slug: "tribunes",
-  titre: "Tribunes | Lisette Claudia TAME NJAMBE : prises de position sur l’industrialisation de l’Afrique",
+  titre: "Tribunes sur l’industrie | Lisette Claudia TAME NJAMBE",
   description:
-    "Toutes les tribunes signées par Lisette Claudia TAME NJAMBE : industrialisation, transformation locale, souveraineté alimentaire, emploi, territoires. À lire en ligne ou à télécharger.",
+    "Les tribunes de Lisette Claudia TAME NJAMBE : industrialisation, transformation locale, souveraineté alimentaire, emploi, territoires. À lire en ligne.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -32,7 +36,7 @@ export const page: Page = {
         "On nous a beaucoup promis : des plans d’émergence, des stratégies à horizon lointain, des conférences sur la transformation structurelle. J’ai lu ces documents, assisté à ces réunions, et j’ai décidé de continuer à construire mes usines. Parce que l’Afrique ne se développera pas avec des discours. Elle se développera par ses propres industries.",
       citation: "Ce que les bailleurs de fonds financent, c’est du contexte. Ce que les industriels construisent, c’est de la réalité.",
       boutons: [
-        { label: "Lire la tribune", vers: { url: documents.tribuneIndustriels } },
+        { label: "Lire la tribune", vers: { page: tribuneIndustriels.slug } },
         { label: "Télécharger en PDF", vers: { url: documents.tribuneIndustriels, telecharger: true } },
       ],
     },
@@ -52,7 +56,7 @@ export const page: Page = {
       ],
       tri: ["Les plus récentes", "Les plus lues"],
       recherche: "Rechercher un mot ou un sujet",
-      // Les tribunes dont le PDF est fourni viennent en tête, la plus récente d'abord.
+      // Les tribunes publiées viennent en tête, la plus récente d'abord.
       cartes: [
         {
           theme: "Territoires",
@@ -60,6 +64,7 @@ export const page: Page = {
           parution: "Septembre 2026",
           accroche:
             "Aucune grande économie ne s’est construite depuis sa seule capitale. Voici pourquoi le Cameroun doit faire de ses dix régions le moteur de son industrialisation.",
+          page: tribuneRegions.slug,
           pdf: documents.tribuneRegions,
         },
         {
@@ -67,6 +72,7 @@ export const page: Page = {
           titre: "L’Afrique ne se développera pas sans ses industriels.",
           accroche:
             "Ni l’aide internationale ni les politiques fiscales ne construisent d’usines à notre place. Plaidoyer pour une industrialisation portée de l’intérieur, et pour des États qui font levier.",
+          page: tribuneIndustriels.slug,
           pdf: documents.tribuneIndustriels,
         },
         {
@@ -84,15 +90,13 @@ export const page: Page = {
         {
           theme: "Transformation locale",
           titre: "Pourquoi transformer le cacao au Cameroun est un acte politique autant qu’économique.",
-          aVenir: true,
         },
-        { theme: "Transformation locale", titre: "Le Cameroun doit transformer avant d’exporter.", aVenir: true },
-        { theme: "Territoires", titre: "Industrialiser chaque ville du Cameroun.", aVenir: true },
-        { theme: "Souveraineté alimentaire", titre: "Nourrir le Cameroun depuis le Cameroun.", aVenir: true },
-        { theme: "Emploi et jeunesse", titre: "Dix usines, dix régions, cinq mille emplois.", aVenir: true },
-        { theme: "Leadership", titre: "Être femme dans l’industrie lourde au Cameroun.", aVenir: true },
+        { theme: "Transformation locale", titre: "Le Cameroun doit transformer avant d’exporter." },
+        { theme: "Territoires", titre: "Industrialiser chaque ville du Cameroun." },
+        { theme: "Souveraineté alimentaire", titre: "Nourrir le Cameroun depuis le Cameroun." },
+        { theme: "Emploi et jeunesse", titre: "Dix usines, dix régions, cinq mille emplois." },
+        { theme: "Leadership", titre: "Être femme dans l’industrie lourde au Cameroun." },
       ],
-      note: "Les tribunes « à paraître » existent dans le fonds éditorial. Elles rejoindront cette page une fois confirmées ou réécrites à la première personne, sous sa signature.",
     },
     {
       type: "citations",
@@ -111,20 +115,7 @@ export const page: Page = {
         },
       ],
     },
-    {
-      type: "encadre",
-      id: "reprendre",
-      fond: "sable",
-      surtitre: "Reprendre une tribune",
-      titre: "Vous êtes journaliste ou rédacteur en chef ?",
-      corps: [
-        "Mes tribunes peuvent être reprises, en tout ou en partie, à condition de citer mon nom complet, Lisette Claudia TAME NJAMBE, et la source. Pour une tribune inédite, une contribution sur un sujet d’actualité ou une demande d’entretien, écrivez au service de presse.",
-      ],
-      boutons: [
-        { label: "Proposer un sujet de tribune", vers: { page: "salle-de-presse", ancre: "contact-presse" } },
-        { label: "Entrer dans la Salle de presse", vers: { page: "salle-de-presse" } },
-      ],
-    },
+    reprendre,
     {
       type: "lettre",
       id: "abonnement",

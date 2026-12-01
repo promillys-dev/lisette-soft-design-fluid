@@ -4,13 +4,15 @@ import { versReseau } from "@/lib/reseaux";
 /**
  * Menu 8 · LCTV — DocumentationLisette/LCTN_Site_Menu_08_LCTV.pdf
  * Le bloc 5 du document (gabarit de la page d'une vidéo) décrit une autre page, à créer
- * lorsque les vidéos seront disponibles. Les vignettes portent l'habillage de la chaîne en attendant.
+ * lorsque les vidéos seront disponibles. Les vidéos viennent de WordPress (lib/lctv.ts) ; un
+ * programme qui n'en a pas est annoncé « à venir ».
  */
 export const page: Page = {
   slug: "lctv",
-  titre: "LCTV | La chaîne de Lisette Claudia TAME NJAMBE : interviews, discours, reportages en usine",
+  titre: "LCTV, la chaîne de Lisette Claudia TAME NJAMBE",
   description:
-    "LCTV réunit les interviews, les discours, les reportages au cœur des usines et les capsules de Lisette Claudia TAME NJAMBE. Vidéos libres d’accès pour le public et pour les médias.",
+    "LCTV : les interviews, les discours et les reportages en usine de Lisette Claudia TAME NJAMBE, libres d’accès pour le public et les médias.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -22,6 +24,7 @@ export const page: Page = {
       ],
       boutons: [
         { label: "Regarder la dernière vidéo", vers: { page: "lctv", ancre: "a-la-une" } },
+        // Adresse de la chaîne YouTube à fournir (`vers`) : le bouton n'apparaît pas d'ici là.
         { label: "S’abonner à la chaîne" },
       ],
       repere: { valeur: "5", legende: "programmes, de l’interview au reportage en usine" },
@@ -38,8 +41,6 @@ export const page: Page = {
       titre: "Lisette Claudia TAME NJAMBE, bâtir des usines, bâtir des vies",
       meta: "Film de présentation · 2 à 3 minutes",
       resume: "Un film mêlant images des sites, paroles de collaborateurs et sa voix en fil conducteur.",
-      image: "chantier",
-      boutons: [{ label: "Regarder" }, { label: "Partager" }],
     },
     {
       type: "programmes",
@@ -49,19 +50,16 @@ export const page: Page = {
       items: [
         {
           titre: "Interviews",
-          images: ["plateau", "interview"],
           texte:
             "Mes entretiens avec la presse écrite, la radio, la télévision et les médias en ligne. J’y réponds aux questions sur mon parcours, mes usines et ma vision de l’industrie.",
         },
         {
           titre: "Discours et conférences",
-          images: ["discours"],
           texte:
             "Mes interventions lors de forums, d’inaugurations et de rencontres institutionnelles. Vous y retrouverez notamment mon message aux jeunes entrepreneurs à Rise Africa 2026, au Palais des Sports de Yaoundé, et mes discours d’inauguration.",
         },
         {
           titre: "Au cœur des usines",
-          images: ["production", "denky"],
           texte:
             "Des reportages tournés sur nos sites de Mbankomo, de Ngolambélé et de Bangou. La fève qui arrive, les lignes qui tournent, le laboratoire, les équipes. L’industrie telle qu’elle se vit, de l’intérieur.",
         },
@@ -80,7 +78,6 @@ export const page: Page = {
         },
         {
           titre: "Visages de l’industrie",
-          images: ["chantier"],
           texte:
             "Des portraits de celles et ceux qui font vivre nos usines : techniciens, opératrices, planteurs partenaires. Parce que cette histoire est d’abord la leur.",
         },
@@ -125,7 +122,7 @@ export const page: Page = {
       texte:
         "LCTV est aussi présente sur YouTube et sur les réseaux sociaux. Abonnez-vous pour recevoir chaque nouvelle vidéo dès sa mise en ligne.",
       boutons: [
-        // Adresse de la chaîne YouTube à fournir : le bouton reste neutre en attendant.
+        // Adresse de la chaîne YouTube à fournir (`vers`) : le bouton n'apparaît pas d'ici là.
         { label: "S’abonner sur YouTube", style: "or" },
         { label: "Suivre sur LinkedIn", style: "clair", vers: versReseau("linkedin") },
         { label: "Suivre sur Facebook", style: "clair", vers: versReseau("facebook") },

@@ -58,7 +58,12 @@ export function Entete({ bloc, numero }: { bloc: B<"entete">; numero: string }) 
           <nav className="ariane" aria-label="Fil d’Ariane" data-in style={vars({ "--i": 0 })}>
             <Vers vers={{}}>Accueil</Vers>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{bloc.surtitre}</span>
+            {/* Sous une page parente, le titre qui suit dit déjà où l'on est. */}
+            {bloc.parent ? (
+              <Vers vers={bloc.parent.vers}>{bloc.parent.label}</Vers>
+            ) : (
+              <span aria-current="page">{bloc.surtitre}</span>
+            )}
           </nav>
           <h1 data-in style={vars({ "--i": 1 })}>
             <TitrePage titre={bloc.titre} />
@@ -160,7 +165,7 @@ export function Texte({ bloc, lettrine }: { bloc: B<"texte">; lettrine?: boolean
               </ul>
             </aside>
           )}
-          {bloc.photo && <Visuel photo={bloc.photo} className="reveal" note={Boolean(bloc.schema)} legende />}
+          {bloc.photo && <Visuel photo={bloc.photo} className="reveal" legende />}
           {bloc.carte && (
             <div className="duo__carte reveal">
               <Blob nom="fond" etat={2} className="duo__nappe" morph />
@@ -449,6 +454,47 @@ export function Juridique({ bloc }: { bloc: B<"juridique"> }) {
   );
 }
 
+/**
+ * Tribune : le texte intégral, en parties. Même mise en page que les textes juridiques (sommaire
+ * collant à gauche), en caractères de lecture et avec la signature.
+ */
+export function Lecture({ bloc }: { bloc: B<"lecture"> }) {
+  const ancre = (i: number) => `partie-${i + 1}`;
+  return (
+    <Section id={bloc.id} fond={bloc.fond}>
+      <div className="duo">
+        <nav className="duo__tete sommaire" aria-label="Dans cette tribune">
+          <p className="surtitre">Dans cette tribune</p>
+          <ol>
+            {bloc.sections.map(
+              (section, i) =>
+                section.titre && (
+                  <li key={section.titre}>
+                    <a href={`#${ancre(i)}`}>{section.titre}</a>
+                  </li>
+                ),
+            )}
+          </ol>
+        </nav>
+        <article>
+          {bloc.sections.map((section, i) => (
+            <section className="article" id={ancre(i)} key={section.titre ?? i}>
+              {section.titre && <h2>{section.titre}</h2>}
+              <Corps corps={section.corps} recit lettrine={i === 0} anime={false} />
+            </section>
+          ))}
+          <footer className="lecture-signature">
+            <p className="signature__nom">{bloc.signature.nom}</p>
+            {bloc.signature.fonctions.map((fonction) => (
+              <p key={fonction}>{fonction}</p>
+            ))}
+          </footer>
+        </article>
+      </div>
+    </Section>
+  );
+}
+
 export function Galerie({ bloc }: { bloc: B<"galerie"> }) {
   return (
     <Section id={bloc.id} fond={bloc.fond}>
@@ -462,7 +508,7 @@ export function Galerie({ bloc }: { bloc: B<"galerie"> }) {
           ))}
         </div>
       )}
-      <div className="galerie">
+      <div className="galerie" style={vars({ "--n": Math.min(bloc.vignettes.length, 3) })}>
         {bloc.vignettes.map((vignette) => {
           const photo = typeof vignette === "string" ? { legende: vignette } : vignette;
           return (
@@ -530,7 +576,6 @@ export function Coordonnees({ bloc }: { bloc: B<"coordonnees"> }) {
           </div>
         ))}
       </div>
-      {bloc.carte && <Visuel photo={{ legende: bloc.carte }} className="vide--large reveal" />}
     </Section>
   );
 }

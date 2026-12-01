@@ -32,16 +32,20 @@ export function Tribunes({ forme }: { forme: Forme }) {
             <article className="tribune reveal" key={tribune.titre} style={vars({ "--i": i })}>
               <div className="tribune__haut">
                 <span className="etiquette">{tribune.theme}</span>
-                <span className="tribune__rang">N°&nbsp;0{i + 1}</span>
+                {tribune.page ? (
+                  <span className="tribune__rang">N°&nbsp;0{i + 1}</span>
+                ) : (
+                  <span className="etiquette etiquette--trait">À paraître</span>
+                )}
               </div>
               <h3>{tribune.titre}</h3>
               <p>{tribune.accroche}</p>
               <Lien
                 forme={forme}
-                vers={tribune.pdf ? { url: tribune.pdf } : { page: "tribunes", ancre: "bibliotheque" }}
+                vers={tribune.page ? { page: tribune.page } : { page: "tribunes", ancre: "bibliotheque" }}
                 className="lien"
               >
-                Lire la tribune
+                {tribune.page ? "Lire la tribune" : "Voir la bibliothèque"}
                 <Icon name="arrow" />
               </Lien>
               <span className="tribune__guillemet" aria-hidden="true">

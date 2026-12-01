@@ -3,9 +3,10 @@ import type { Page } from "@/lib/blocs";
 /** Menu 3 · Ma vision — DocumentationLisette/LCTN_Site_Menu_03_Ma_vision.pdf */
 export const page: Page = {
   slug: "ma-vision",
-  titre: "Ma vision | Lisette Claudia TAME NJAMBE : industrialiser le Cameroun, ville après ville",
+  titre: "Ma vision industrielle | Lisette Claudia TAME NJAMBE",
   description:
-    "Lisette Claudia TAME NJAMBE expose sa conviction : l’industrialisation transforme la dynamique économique, sociale et alimentaire d’un pays. Sa vision pour les territoires, son cap 2036 et son manifeste.",
+    "Lisette Claudia TAME NJAMBE expose sa vision : industrialiser le Cameroun par ses territoires, son cap 2036 et son manifeste.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -147,6 +148,7 @@ export const page: Page = {
         },
       ],
       signature: "Lisette Claudia TAME NJAMBE",
+      // PDF du manifeste à fournir (`vers`) : le bouton n'apparaît pas d'ici là.
       boutons: [{ label: "Télécharger le manifeste (PDF)", style: "or" }],
     },
     {

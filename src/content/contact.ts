@@ -1,13 +1,14 @@
 import type { Page } from "@/lib/blocs";
 import { reseaux } from "@/lib/reseaux";
-import { confirmation } from "./commun";
+import { confirmation, protection } from "./commun";
 
 /** Menu 10 · Contact — DocumentationLisette/LCTN_Site_Menu_10_Contact.pdf */
 export const page: Page = {
   slug: "contact",
   titre: "Contact | Lisette Claudia TAME NJAMBE",
   description:
-    "Contacter Lisette Claudia TAME NJAMBE : sollicitations des États et institutions, demandes de presse, invitations à des conférences, partenariats et messages personnels.",
+    "Contacter Lisette Claudia TAME NJAMBE : États et institutions, presse, conférences, partenariats et messages personnels.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -142,14 +143,12 @@ export const page: Page = {
         },
       ],
       confirmation,
-      protection: {
-        texte:
-          "Les informations transmises par ces formulaires servent uniquement à traiter votre demande. Elles ne sont ni cédées ni utilisées à d’autres fins. Vous pouvez à tout moment demander à les consulter, à les corriger ou à les faire supprimer.",
-        lien: { label: "Lire la politique de confidentialité", vers: { page: "politique-de-confidentialite" } },
-      },
+      protection,
     },
     {
       type: "coordonnees",
+      // Adresses, téléphones et noms à fournir par l'équipe.
+      enAttente: true,
       id: "coordonnees",
       fond: "sable",
       surtitre: "Coordonnées",
@@ -167,6 +166,7 @@ export const page: Page = {
     {
       type: "cartes",
       id: "entreprises",
+      fond: "sable",
       surtitre: "Mes entreprises",
       titre: "Vous cherchez à joindre l’une de mes entreprises ?",
       intro:
@@ -177,12 +177,14 @@ export const page: Page = {
           icone: "factory",
           titre: "Africa Processing Company SA et CA’OLY",
           texte: "Transformation du cacao : produits intermédiaires et produits finis.",
+          // Adresse du site à fournir (`vers`) : le bouton n'apparaît pas d'ici là.
           bouton: { label: "Aller sur le site de l’entreprise" },
         },
         {
           icone: "factory",
           titre: "DENKY, Meta Invest SA",
           texte: "Transformation agroalimentaire à Bangou, dans la région de l’Ouest.",
+          // Adresse du site à fournir (`vers`) : le bouton n'apparaît pas d'ici là.
           bouton: { label: "Aller sur le site de l’entreprise" },
         },
       ],
@@ -190,7 +192,6 @@ export const page: Page = {
     {
       type: "encadre",
       id: "reseaux",
-      fond: "sable",
       surtitre: "Réseaux sociaux",
       titre: "Suivez mon actualité",
       corps: ["Je partage régulièrement mes réflexions, la vie de nos usines et les grandes étapes de nos projets."],

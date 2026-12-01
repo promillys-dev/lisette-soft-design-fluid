@@ -3,9 +3,10 @@ import type { Page } from "@/lib/blocs";
 /** Menu 4 · Réalisations industrielles — DocumentationLisette/LCTN_Site_Menu_04_Realisations_industrielles.pdf */
 export const page: Page = {
   slug: "realisations-industrielles",
-  titre: "Réalisations industrielles | Lisette Claudia TAME NJAMBE : APC SA, CA’OLY, DENKY",
+  titre: "Réalisations industrielles | Lisette Claudia TAME NJAMBE",
   description:
-    "Les sites industriels bâtis par Lisette Claudia TAME NJAMBE au Cameroun : Mbankomo, Ngolambélé, Bangou et le projet de Maroua. Filières, produits, emplois créés et exigence de qualité.",
+    "Les usines bâties au Cameroun par Lisette Claudia TAME NJAMBE : Mbankomo, Ngolambélé, Bangou et le projet de Maroua. Filières, produits, emplois.",
+  modifie: "2026-11-30",
   blocs: [
     {
       type: "entete",
@@ -137,6 +138,7 @@ export const page: Page = {
         "CA’OLY, ce sont deux gammes. La première s’adresse aux professionnels, avec le beurre, la masse et la poudre de cacao. La seconde s’invite dans le quotidien des familles, avec plus de quinze produits de consommation, de la pâte à tartiner aux desserts.",
         "Chaque produit vendu sous ce nom raconte la même chose : ceci vient de chez nous, et nous en sommes fiers.",
       ],
+      // Adresse du catalogue à fournir (`vers`) : le bouton n'apparaît pas d'ici là.
       boutons: [{ label: "Découvrir les produits CA’OLY" }],
       photo: { fichier: "stand", legende: "Sur un stand CA’OLY, Le cacao des Lions" },
     },

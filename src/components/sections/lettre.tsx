@@ -1,8 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { Blob } from "@/components/ui/blob";
 import { Icon } from "@/components/ui/icones";
+import { Lien } from "@/components/ui/lien";
+import { Piege } from "@/components/ui/piege";
+import { envoyer, nouvelleReference } from "@/lib/envoi";
 import type { Forme } from "@/lib/formes";
 
 type Props = {
@@ -19,7 +23,7 @@ type Props = {
 /**
  * Lettre d'information : une île brune posée sur l'ivoire (bloc 11 de l'accueil, repris en bas
  * de certaines pages avec d'autres textes).
- * Maquette : aucun envoi réel tant que le service n'est pas branché.
+ * L'adresse part au serveur (src/app/api/demande), qui la range avec les messages reçus.
  */
 export function Lettre({
   forme,
@@ -32,18 +36,36 @@ export function Lettre({
   note = "Quelques messages par an, jamais davantage.",
 }: Props) {
   const [message, setMessage] = useState("");
+  const [enCours, setEnCours] = useState(false);
+  const reference = useRef("");
+  const chemin = usePathname();
   const fluide = forme === "fluide";
 
-  const envoyer = (e: FormEvent<HTMLFormElement>) => {
+  const inscrire = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const saisie = e.currentTarget.elements.namedItem("email") as HTMLInputElement;
+    if (enCours) return;
+    const formulaire = e.currentTarget;
+    const saisie = formulaire.elements.namedItem("email") as HTMLInputElement;
     if (!saisie.checkValidity()) {
       setMessage("Merci d’indiquer une adresse électronique valide.");
       saisie.focus();
       return;
     }
-    setMessage("Merci, votre inscription est bien enregistrée.");
-    e.currentTarget.reset();
+    reference.current ||= nouvelleReference();
+    setEnCours(true);
+    setMessage("Envoi en cours…");
+    const echec = await envoyer({
+      formulaire: "lettre",
+      page: chemin,
+      valeurs: { email: saisie.value },
+      piege: String(new FormData(formulaire).get("site_web") ?? ""),
+      reference: reference.current,
+    });
+    setEnCours(false);
+    setMessage(echec ?? "Merci, votre inscription est bien enregistrée.");
+    if (echec) return;
+    reference.current = "";
+    formulaire.reset();
   };
 
   return (
@@ -61,7 +83,13 @@ export function Lettre({
             </h2>
             <p className="chapo">{texte}</p>
           </div>
-          <form noValidate onSubmit={envoyer}>
+          <form
+            noValidate
+            onSubmit={inscrire}
+            onChange={() => {
+              reference.current = "";
+            }}
+          >
             <div className="lettre__champ">
               <label className="sr-only" htmlFor={`${id}-email`}>
                 {champ}
@@ -74,15 +102,21 @@ export function Lettre({
                 autoComplete="email"
                 required
               />
-              <button className="btn btn--or" type="submit">
+              <button className="btn btn--or" type="submit" disabled={enCours}>
                 {bouton}
                 <Icon name="arrow" />
               </button>
             </div>
+            <Piege />
             <p className="lettre__retour" role="status" aria-live="polite">
               {message}
             </p>
-            {note && <p className="lettre__note">{note}</p>}
+            <p className="lettre__note">
+              {note}{" "}
+              <Lien forme={forme} vers={{ page: "politique-de-confidentialite" }} className="lettre__politique">
+                Politique de confidentialité
+              </Lien>
+            </p>
           </form>
         </div>
       </div>

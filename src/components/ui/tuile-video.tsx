@@ -10,11 +10,14 @@ type Props = Omit<ComponentProps<"button">, "type" | "onClick"> & {
   vignette?: boolean;
 };
 
-/** Image d'une vidéo, servie par YouTube, Vimeo ou la médiathèque WordPress : hors de l'optimiseur de Next. */
+/**
+ * Image d'une vidéo, servie par YouTube, Vimeo ou la médiathèque WordPress : hors de l'optimiseur
+ * de Next. Les dimensions (16/9) réservent la place ; le cadre, en CSS, recadre l'image.
+ */
 export function Vignette({ video }: { video: Video }) {
   if (!video.vignette) return null;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="video__img" src={video.vignette} alt="" loading="lazy" />;
+  return <img className="video__img" src={video.vignette} alt={video.titre} width={1280} height={720} loading="lazy" />;
 }
 
 /**

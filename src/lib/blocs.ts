@@ -24,21 +24,34 @@ export type Bouton = {
 };
 
 /**
- * Un paragraphe, une citation en exergue, une phrase mise en avant, ou un point à intitulé gras.
+ * Un paragraphe, une citation en exergue, une phrase mise en avant, une transition en italique, ou
+ * un point à intitulé gras.
  * Dans un bloc « texte » sans photo ni encadré, la première citation passe en marge, sous le titre.
  */
-export type Para = string | { citation: string } | { accent: string } | { point: string; texte: string };
+export type Para =
+  | string
+  | { citation: string }
+  | { accent: string }
+  | { transition: string }
+  | { point: string; texte: string };
 
 /**
- * Photo : fichier de la photothèque (lib/photos.ts), ou emplacement réservé décrit par sa
- * légende (« à fournir »). La légende sert de texte alternatif et s'affiche sous l'image.
+ * Photo : fichier de la photothèque (lib/photos.ts). Sans fichier, la légende décrit le visuel
+ * attendu et rien ne s'affiche (lib/publication.ts). La légende sert de texte alternatif et
+ * s'affiche sous l'image.
  */
 export type Photo = { legende: string; fichier?: PhotoId };
 
 /** Fond de la bande : ivoire par défaut, sable en alternance, brun pour changer de registre. */
 export type Fond = "ivoire" | "sable" | "brun";
 
-type Commun = { id?: string; fond?: Fond; surtitre?: string };
+type Commun = {
+  id?: string;
+  fond?: Fond;
+  surtitre?: string;
+  /** Contenu pas encore fourni : le bloc n'est pas publié (lib/publication.ts). À retirer le jour venu. */
+  enAttente?: boolean;
+};
 type Tete = Commun & { titre: string; intro?: string };
 
 export type Carte = { icone?: IconName; surtitre?: string; titre: string; texte: string; bouton?: Bouton };
@@ -80,6 +93,8 @@ export type Bloc =
   | (Commun & {
       type: "entete";
       surtitre: string;
+      /** Page de niveau supérieur dans le fil d'Ariane (une tribune : la page Tribunes). */
+      parent?: { label: string; vers: Cible };
       titre: string;
       intro: string[];
       mention?: string;
@@ -148,11 +163,11 @@ export type Bloc =
       boutons?: Bouton[];
       note?: string;
     })
-  /* Galerie : emplacements réservés tant que les visuels ne sont pas fournis */
+  /* Galerie : seules les photos fournies s'affichent */
   | (Tete & {
       type: "galerie";
       categories?: string[];
-      /** Une photo de la photothèque, ou la légende d'un visuel attendu. */
+      /** Une photo de la photothèque, ou la légende d'un visuel attendu (pas affiché). */
       vignettes: (string | Photo)[];
       note?: string;
       boutons?: Bouton[];
@@ -183,16 +198,13 @@ export type Bloc =
       titre: string;
       meta: string;
       resume: string;
-      /** Image d'illustration de la vignette, en attendant celle de la vidéo. */
-      image?: PhotoId;
-      /** Vidéo réelle, publiée dans WordPress (lib/lctv.ts) : elle remplace l'illustration. */
+      /** Vidéo publiée dans WordPress (lib/lctv.ts), qui donne aussi titre, repères et résumé. */
       video?: Video;
-      boutons?: Bouton[];
     })
   | (Tete & {
       type: "programmes";
-      /** `videos` : vidéos réelles du programme ; sans elles, des vignettes d'attente. */
-      items: { titre: string; texte: string; themes?: string[]; images?: PhotoId[]; videos?: Video[] }[];
+      /** `videos` : vidéos réelles du programme ; sans elles, il est annoncé « à venir », avec ses thèmes. */
+      items: { titre: string; texte: string; themes?: string[]; videos?: Video[] }[];
     })
   | (Tete & { type: "mosaique"; items: { date: string; texte: string; image?: PhotoId }[] })
   /* Barre de recherche et de filtres */
@@ -212,9 +224,19 @@ export type Bloc =
       themes: string[];
       tri: string[];
       recherche: string;
-      /** `pdf` : la tribune mise en page (lib/documents.ts), à lire et à télécharger. */
-      cartes: { theme: string; titre: string; accroche?: string; parution?: string; pdf?: string; aVenir?: boolean }[];
+      /**
+       * `page` et `pdf` : la tribune publiée, à lire en ligne et à télécharger (lib/documents.ts).
+       * Sans page, elle est annoncée « à paraître ».
+       */
+      cartes: { theme: string; titre: string; accroche?: string; parution?: string; page?: string; pdf?: string }[];
       note?: string;
+    })
+  /* Tribune : texte intégral, en parties, avec son sommaire et sa signature */
+  | (Commun & {
+      type: "lecture";
+      /** La première partie, sans titre, ouvre le texte. */
+      sections: { titre?: string; corps: Para[] }[];
+      signature: { nom: string; fonctions: string[] };
     })
   /* Salle de presse : biographies officielles en plusieurs longueurs */
   | (Tete & { type: "biographies"; items: { titre: string; langue?: "en"; corps: string[] }[]; note?: string })
@@ -233,5 +255,14 @@ export type Page = {
   /** Balises de référencement (titre et description du document client). */
   titre: string;
   description: string;
+  /** Date de la dernière modification du contenu (AAAA-MM-JJ), reprise dans le plan du site. */
+  modifie: string;
   blocs: Bloc[];
+};
+
+/** Tribune publiée : sa page de lecture, et le PDF mis en page du même texte. */
+export type Tribune = Page & {
+  pdf: string;
+  /** Date exacte de parution (AAAA-MM-JJ), déclarée à Google quand elle est connue. */
+  publiee?: string;
 };

@@ -11,6 +11,7 @@ import {
   Frise,
   Galerie,
   Juridique,
+  Lecture,
   Liste,
   Registre,
   Suite,
@@ -80,7 +81,7 @@ function Vue({ bloc, slug, ouverture }: { bloc: Bloc; slug: string; ouverture: b
     case "sites":
       return <Sites bloc={bloc} />;
     case "formulaires":
-      return <Formulaires bloc={bloc} />;
+      return <Formulaires bloc={bloc} page={slug} />;
     case "video-une":
       return <VideoUne bloc={bloc} />;
     case "programmes":
@@ -93,6 +94,8 @@ function Vue({ bloc, slug, ouverture }: { bloc: Bloc; slug: string; ouverture: b
       return <TribuneUne bloc={bloc} />;
     case "bibliotheque":
       return <Bibliotheque bloc={bloc} />;
+    case "lecture":
+      return <Lecture bloc={bloc} />;
     case "biographies":
       return <Biographies bloc={bloc} />;
     case "coordonnees":

@@ -145,6 +145,13 @@ export function Corps({
             </blockquote>
           );
         }
+        if ("transition" in para) {
+          return (
+            <p className={cn("transition", reveal)} key={i}>
+              {para.transition}
+            </p>
+          );
+        }
         if ("accent" in para) {
           return (
             <p className={cn("accent", reveal)} key={i}>
@@ -198,51 +205,35 @@ export function Boutons({
 }
 
 /**
- * Photo de la photothèque, ou emplacement réservé décrivant le visuel attendu (`note` : sur une
- * ligne). `legende` affiche la légende sous l'image.
+ * Photo de la photothèque ; rien tant que son fichier n'est pas fourni. `legende` affiche la
+ * légende sous l'image.
  */
 export function Visuel({
   photo,
   className,
-  note,
   legende,
   sizes = "(max-width: 960px) 90vw, 400px",
 }: {
   photo: Photo;
   className?: string;
-  note?: boolean;
   legende?: boolean;
   sizes?: string;
 }) {
-  if (photo.fichier) {
-    const fichier = photos[photo.fichier];
-    return (
-      <figure className={cn("figure", className)}>
-        <div className={cn("cadre", fichier.width > fichier.height * 1.2 && "cadre--paysage")}>
-          <Image
-            src={fichier.src}
-            alt={photo.legende}
-            width={fichier.width}
-            height={fichier.height}
-            sizes={sizes}
-            style={{ objectPosition: fichier.foyer }}
-          />
-        </div>
-        {legende && <figcaption>{photo.legende}</figcaption>}
-      </figure>
-    );
-  }
-  if (note) {
-    return (
-      <p className={cn("vide-note", className)}>
-        <span>Visuel à fournir</span> {photo.legende}
-      </p>
-    );
-  }
+  if (!photo.fichier) return null;
+  const fichier = photos[photo.fichier];
   return (
-    <div className={cn("vide", className)} role="img" aria-label={`Emplacement réservé : ${photo.legende}`}>
-      <span>Visuel à fournir</span>
-      <strong>{photo.legende}</strong>
-    </div>
+    <figure className={cn("figure", className)}>
+      <div className={cn("cadre", fichier.width > fichier.height * 1.2 && "cadre--paysage")}>
+        <Image
+          src={fichier.src}
+          alt={photo.legende}
+          width={fichier.width}
+          height={fichier.height}
+          sizes={sizes}
+          style={{ objectPosition: fichier.foyer }}
+        />
+      </div>
+      {legende && <figcaption>{photo.legende}</figcaption>}
+    </figure>
   );
 }
